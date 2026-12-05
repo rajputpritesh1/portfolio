@@ -1,0 +1,358 @@
+{
+  "seo": {
+    "title": "Pritesh Kumar, full-stack developer",
+    "description": "Pritesh Kumar builds hotel systems, online stores and SaaS products with Python, PHP, JavaScript and React.",
+    "ogTitle": "Pritesh Kumar, full-stack developer",
+    "ogDescription": "Hotel systems, online stores, SaaS and open-source CSS."
+  },
+  "nav": {
+    "brand": "Pritesh Kumar",
+    "links": [
+      {
+        "label": "Work",
+        "href": "#work"
+      },
+      {
+        "label": "Experience",
+        "href": "#experience"
+      },
+      {
+        "label": "Skills",
+        "href": "#skills"
+      }
+    ],
+    "ctaLabel": "Contact",
+    "ctaHref": "#contact"
+  },
+  "hero": {
+    "firstName": "Pritesh",
+    "lastName": "Kumar",
+    "bio": "Full-Stack Developer with experience in designing, developing, and deploying scalable web applications, booking platforms, e-commerce solutions, and SaaS products.",
+    "primaryAction": {
+      "label": "See my work",
+      "href": "#work"
+    },
+    "secondaryAction": {
+      "label": "GitHub profile",
+      "href": "https://github.com/rajputpritesh1",
+      "external": true
+    },
+    "image": "pritesh.jpeg",
+    "imageAlt": "Pritesh Kumar in a navy blazer and cream sweater"
+  },
+  "marquee": [
+    "Python",
+    "PHP",
+    "Flask",
+    "Django",
+    "React",
+    "JavaScript",
+    "MySQL",
+    "PostgreSQL",
+    "Tailwind CSS",
+    "Razorpay",
+    "Machine Learning",
+    "Bootstrap"
+  ],
+  "facts": [
+    {
+      "value": "10+",
+      "label": "applications delivered end to end on my own"
+    },
+    {
+      "value": "99",
+      "label": "CSS animations in my open-source library"
+    },
+    {
+      "value": "33",
+      "label": "pages in a custom admin panel, with no third-party admin plugins"
+    },
+    {
+      "value": "95%",
+      "label": "or more time saved by a branch search tool"
+    }
+  ],
+  "work": {
+    "heading": "Things I've built",
+    "moreHeading": "More projects",
+    "filters": [
+      {
+        "key": "all",
+        "label": "All"
+      },
+      {
+        "key": "php",
+        "label": "PHP"
+      },
+      {
+        "key": "python",
+        "label": "Python"
+      },
+      {
+        "key": "js",
+        "label": "JavaScript"
+      }
+    ],
+    "featured": [
+      {
+        "title": "Shiv Shakti Maiti Udhyan",
+        "kind": "Online store and farm stay",
+        "description": "Heritage Yatra is a fully dynamic spiritual tourism website built for a travel agency based in Prayagraj, Uttar Pradesh. It specializes in pilgrimage, heritage, and Kumbh Mela tours across India.",
+        "chips": [
+          "PHP",
+          "MySQL",
+          "PDO",
+          "Razorpay",
+          "JavaScript",
+          "Hostinger",
+          "Tailwind",
+          "API Integration"
+        ],
+        "tags": [
+          "php",
+          "js"
+        ],
+        "theme": "blue",
+        "linkLabel": "Visit the store",
+        "linkUrl": "https://shivshaktimaiti.com/"
+      },
+      {
+        "title": "Heritage Yatra",
+        "kind": "Web application",
+        "description": "Heritage Yatra is a fully dynamic spiritual tourism website built for a travel agency based in Prayagraj, Uttar Pradesh. It specializes in pilgrimage, heritage, and Kumbh Mela tours across India.",
+        "chips": [
+          "JavaScript",
+          "PHP",
+          "HTML",
+          "CSS",
+          "JS",
+          "Responsive"
+        ],
+        "tags": [
+          "js"
+        ],
+        "theme": "lime",
+        "linkLabel": "Visit site",
+        "linkUrl": "https://heritageyatra.com/"
+      },
+      {
+        "title": "Handivive",
+        "kind": "Web application",
+        "description": "Bone Inlay & Mother of Pearl Exquisite, handcrafted luxury furniture & decor. Made by master artisans in India and shipped with insured wood-crating worldwide.",
+        "chips": [
+          "JavaScript",
+          "PHP",
+          "API Integration",
+          "Hostinger",
+          "Bootstrap",
+          "HTML",
+          "CSS",
+          "Github"
+        ],
+        "tags": [
+          "js",
+          "php"
+        ],
+        "theme": "coral",
+        "linkLabel": "Visit site",
+        "linkUrl": "https://handivive.com/"
+      }
+    ],
+    "more": [
+      {
+        "title": "HDH Clinic",
+        "url": "https://hearingdiagnostichub.com/",
+        "description": "17-page website for a hearing and speech clinic in Chhindwara with a chatbot, WhatsApp integration, gallery, blog and maps.",
+        "stack": "HTML5, Tailwind CSS, JavaScript",
+        "tags": [
+          "js"
+        ]
+      },
+      {
+        "title": "The Verdon Real Estate",
+        "url": "https://theverdon.vercel.app/",
+        "description": "Real estate property showcase with gallery, floor plans, amenities listing, location map and enquiry forms.",
+        "stack": "HTML5, CSS3, JavaScript, Vercel",
+        "tags": [
+          "js"
+        ]
+      },
+      {
+        "title": "Nutan Traders",
+        "url": "https://nutan-traders.vercel.app/",
+        "description": "Business website for a trading company with product listings, company profile, quote forms and SEO optimization.",
+        "stack": "HTML5, Tailwind CSS, JavaScript, Vercel",
+        "tags": [
+          "js"
+        ]
+      },
+      {
+        "title": "Explore Yercaud",
+        "url": "https://rajputpritesh1.github.io/explore-ercaud/",
+        "description": "Travel and exploration guide for Yercaud, Tamil Nadu showcasing attractions, stays and hill-station experiences.",
+        "stack": "HTML5, CSS3, JavaScript",
+        "tags": [
+          "js"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "heading": "Where I've worked",
+    "items": [
+      {
+        "period": "Mar 2026 to July",
+        "role": "Duty Manager and Tech Lead, PMS build",
+        "org": "TIO, The Indian Origin Hotels & Resorts, Yercaud",
+        "summary": "Managed daily hotel operations, front office activities, guest relations, staff coordination, and service quality to ensure smooth operations. Led PMS (Property Management System) development and implementation, coordinating technical requirements and improving hotel operational workflows. Supervised team performance, handled guest escalations, monitored room inventory, and coordinated with departments to enhance operational efficiency."
+      },
+      {
+        "period": "Jul 2025 to Feb 2026",
+        "role": "Senior Executive, Customer Support",
+        "org": "K12 Techno Services, Bengaluru",
+        "summary": "Handled customer queries, complaints, and escalations through phone, email, and other communication channels. Resolved customer issues efficiently while maintaining high customer satisfaction and service quality. Maintained customer records, tracked support requests, and coordinated with internal teams for timely resolutions."
+      },
+      {
+        "period": "Nov 2024 to May 2025",
+        "role": "Software Developer Intern",
+        "org": "AdarshBridge Finance, Prayagraj",
+        "summary": "Developed a loan management web application using Django and PostgreSQL, implementing the assigned project requirements. Designed and implemented backend functionality, database models, and application workflows for loan management. Completed the full assigned development scope, ensuring functional reliability and efficient data management."
+      },
+      {
+        "period": "Jan 2022 to Jan 2023",
+        "role": "Freelance Web Developer",
+        "org": "Codigo Tecnica Corporation, remote",
+        "summary": "Designed, developed, and maintained 10+ client websites, delivering responsive and user-friendly web solutions. Converted an existing content platform into an Android application, improving accessibility and increasing user engagement by 30%. Collaborated remotely with clients to understand requirements, implement features, troubleshoot issues, and maintain website performance."
+      }
+    ]
+  },
+  "skills": {
+    "heading": "What I work with",
+    "categories": [
+      {
+        "name": "Languages and frameworks",
+        "items": [
+          "Python",
+          "PHP",
+          "JavaScript",
+          "C",
+          "C++",
+          "Django",
+          "Flask",
+          "React",
+          "Tailwind CSS",
+          "Bootstrap",
+          "HTML5",
+          "CSS3",
+          "REST APIs"
+        ]
+      },
+      {
+        "name": "Data and deployment",
+        "items": [
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB Atlas",
+          "GitHub",
+          "Linux",
+          "Vercel",
+          "PHP",
+          "API"
+        ]
+      },
+      {
+        "name": "AI and data science",
+        "items": [
+          "TensorFlow",
+          "Keras",
+          "PyTorch",
+          "Scikit-learn",
+          "BERT",
+          "LSTM",
+          "SVM",
+          "XGBoost",
+          "VADER",
+          "TF-IDF",
+          "Pandas",
+          "NumPy",
+          "Matplotlib",
+          "OpenCV"
+        ]
+      },
+      {
+        "name": "Tools and integrations",
+        "items": [
+          "Razorpay",
+          "PHPMailer",
+          "SMTP",
+          "WordPress",
+          "WooCommerce",
+          "Elementor",
+          "AppMySite",
+          "Kaggle",
+          "CVAT",
+          "Jupyter",
+          "Colab"
+        ]
+      }
+    ]
+  },
+  "learning": {
+    "awardsHeading": "Certificates and recognition",
+    "awards": [
+      {
+        "title": "Fundamentals of Deep Learning",
+        "issuer": "NVIDIA, 2025"
+      },
+      {
+        "title": "Machine Learning with Python",
+        "issuer": "freeCodeCamp, 2025"
+      },
+      {
+        "title": "Networking Basics",
+        "issuer": "Cisco Networking Academy, 2025"
+      },
+      {
+        "title": "Frontend Libraries and Responsive Web Design",
+        "issuer": "freeCodeCamp, 2024"
+      },
+      {
+        "title": "1st rank, Science Day Quiz",
+        "issuer": "SHUATS, 2025"
+      },
+      {
+        "title": "Tech coordinator, AI faculty programme",
+        "issuer": "With IIT Roorkee, 2025"
+      },
+      {
+        "title": "Hacktoberfest contributor",
+        "issuer": "2023 and 2024"
+      }
+    ],
+    "educationHeading": "Education",
+    "educationDegree": "Bachelor of Computer Applications",
+    "educationDetails": "SHUATS, Prayagraj, 2022 to 2025",
+    "languagesHeading": "Languages I speak",
+    "languagesDetails": "Hindi, English, Tamil (basic), Bengali (conversational)"
+  },
+  "contact": {
+    "heading": "Let's build something.",
+    "subtitle": "Have a project or a developer role in mind? Write to me.",
+    "email": "contact.priteshrajput@gmail.com",
+    "copyButtonLabel": "Copy email",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/rajputpritesh1"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/rajputpritesh1"
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2026 Pritesh Kumar",
+    "topLabel": "Back to top"
+  }
+}

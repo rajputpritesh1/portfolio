@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Superadmin · Portfolio JSON Editor</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand">
+          <a href="index.html">Pritesh Kumar</a>
+          <span class="tag">Superadmin · JSON CMS</span>
+          <span class="status" id="status-badge">Loading…</span>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn-sm" id="btn-import">Import JSON</button>
+          <input type="file" id="file-import" accept=".json,application/json" hidden />
+          <button type="button" class="btn-sm" id="btn-download">Download JSON</button>
+          <a class="btn-sm" href="index.html?preview=draft" target="_blank" rel="noopener">Preview Draft</a>
+          <button type="button" class="btn-sm" id="btn-github">Publish GitHub</button>
+          <button type="button" class="btn-sm primary" id="btn-save-file">Save to portfolio.json</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" aria-label="Editor sections">
+        <nav class="tabs" id="tabs">
+          <button type="button" data-tab="hero" aria-selected="true">Hero &amp; Site</button>
+          <button type="button" data-tab="highlights">Marquee &amp; Facts</button>
+          <button type="button" data-tab="featured">Featured Projects</button>
+          <button type="button" data-tab="more">More Projects</button>
+          <button type="button" data-tab="experience">Experience</button>
+          <button type="button" data-tab="skills">Skills</button>
+          <button type="button" data-tab="learning">Awards &amp; Education</button>
+          <button type="button" data-tab="contact">Contact &amp; Footer</button>
+          <button type="button" data-tab="raw">Raw JSON</button>
+        </nav>
+        <div class="side-foot">
+          <button type="button" class="link-btn" id="btn-reset">Reset to live data/portfolio.json</button>
+          <p class="hint">
+            All changes autosave to your browser draft. Use <b>Save to portfolio.json</b> to write directly to <code>data/portfolio.json</code> on disk, or <b>Publish GitHub</b> to commit straight to your repo.
+          </p>
+        </div>
+      </aside>
+
+      <main class="editor" id="editor-root">
+        <p class="loading">Loading data/portfolio.json…</p>
+      </main>
+    </div>
+
+    <dialog class="modal" id="github-modal">
+      <form method="dialog" class="modal-card" id="github-form">
+        <div class="modal-head">
+          <h2>Publish to GitHub</h2>
+          <button type="button" class="icon-btn" id="close-gh" aria-label="Close">×</button>
+        </div>
+        <p class="modal-desc">
+          Commits the current JSON directly to <code>data/portfolio.json</code> using the GitHub Contents API. Your token stays only in this browser session.
+        </p>
+        <div class="field-grid">
+          <label>Owner <input type="text" id="gh-owner" value="rajputpritesh1" required /></label>
+          <label>Repository <input type="text" id="gh-repo" value="rajputpritesh1.github.io" required /></label>
+          <label>Branch <input type="text" id="gh-branch" value="main" required /></label>
+          <label>File path <input type="text" id="gh-path" value="data/portfolio.json" required /></label>
+        </div>
+        <label class="full">
+          Personal Access Token (repo contents write scope)
+          <input type="password" id="gh-token" placeholder="github_pat_..." required />
+        </label>
+        <label class="full">
+          Commit message
+          <input type="text" id="gh-msg" value="Update portfolio content via superadmin" required />
+        </label>
+        <div class="modal-foot">
+          <span class="gh-status" id="gh-status"></span>
+          <button type="submit" class="btn-sm primary" id="gh-submit">Commit &amp; Push</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="assets/admin.js"></script>
+  </body>
+</html>

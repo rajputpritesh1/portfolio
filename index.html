@@ -1,1000 +1,557 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pritesh Kumar — Web Developer & ML Engineer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0a0a08;
-      --surface: #111110;
-      --border: #222220;
-      --accent: #c8f542;
-      --accent2: #f5a623;
-      --text: #e8e6e0;
-      --muted: #6b6960;
-      --tag-bg: #1a1a18;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Instrument Sans', sans-serif;
-      cursor: none;
-      overflow-x: hidden;
-    }
-
-    /* Custom cursor */
-    #cursor {
-      width: 12px; height: 12px;
-      background: var(--accent);
-      border-radius: 50%;
-      position: fixed; top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.15s ease, width 0.2s, height 0.2s, background 0.2s;
-      transform: translate(-50%, -50%);
-    }
-    #cursor-trail {
-      width: 32px; height: 32px;
-      border: 1px solid var(--accent);
-      border-radius: 50%;
-      position: fixed; top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9998;
-      transition: transform 0.35s ease;
-      transform: translate(-50%, -50%);
-      opacity: 0.4;
-    }
-    body:hover #cursor { opacity: 1; }
-
-    /* Noise texture overlay */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 0; opacity: 0.6;
-    }
-
-    .serif { font-family: 'DM Serif Display', serif; }
-    .mono { font-family: 'DM Mono', monospace; }
-
-    /* Nav */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 1.5rem 3rem;
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s, background 0.3s, backdrop-filter 0.3s;
-    }
-    nav.scrolled {
-      border-color: var(--border);
-      background: rgba(10,10,8,0.85);
-      backdrop-filter: blur(16px);
-    }
-    .nav-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.2rem;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-    }
-    .nav-links { display: flex; gap: 2.5rem; }
-    .nav-links a {
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* Hero */
-    #hero {
-      min-height: 100vh;
-      display: flex; align-items: center;
-      padding: 8rem 3rem 4rem;
-      position: relative;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .hero-left { display: flex; flex-direction: column; justify-content: center; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.9rem;
-      border-radius: 2rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      width: fit-content;
-    }
-    .hero-badge::before {
-      content: '';
-      width: 6px; height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: blink 1.5s infinite;
-    }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-
-    h1.hero-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(3.5rem, 6vw, 5.5rem);
-      line-height: 1.0;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      margin-bottom: 1.5rem;
-    }
-    h1.hero-title em {
-      font-style: italic;
-      color: var(--accent);
-    }
-    .hero-desc {
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.7;
-      max-width: 420px;
-      margin-bottom: 2.5rem;
-    }
-    .hero-cta {
-      display: flex; gap: 1rem; flex-wrap: wrap;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #0a0a08;
-      padding: 0.8rem 2rem;
-      border-radius: 0.2rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: opacity 0.2s, transform 0.2s;
-      display: inline-block;
-    }
-    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
-    .btn-ghost {
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.8rem 2rem;
-      border-radius: 0.2rem;
-      font-size: 0.82rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: border-color 0.2s, transform 0.2s;
-      display: inline-block;
-    }
-    .btn-ghost:hover { border-color: var(--text); transform: translateY(-1px); }
-
-    .hero-right {
-      display: flex; flex-direction: column;
-      justify-content: center; gap: 1.5rem;
-    }
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      padding: 1.5rem 2rem;
-      display: flex; align-items: center; justify-content: space-between;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-    .stat-card:hover { border-color: var(--accent); transform: translateX(4px); }
-    .stat-number {
-      font-family: 'DM Serif Display', serif;
-      font-size: 2.8rem;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .stat-label {
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 0.3rem;
-    }
-    .stat-icon { font-size: 2.5rem; opacity: 0.15; }
-
-    /* Scrolling ticker */
-    .ticker-wrap {
-      background: var(--accent);
-      overflow: hidden;
-      padding: 0.6rem 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .ticker {
-      display: flex; gap: 3rem;
-      animation: ticker 22s linear infinite;
-      white-space: nowrap;
-      width: max-content;
-    }
-    .ticker span {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #0a0a08;
-    }
-    .ticker-dot { opacity: 0.4; }
-    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-    /* Section base */
-    section { padding: 6rem 3rem; border-bottom: 1px solid var(--border); }
-    .section-inner { max-width: 1200px; margin: 0 auto; }
-    .section-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      font-family: 'DM Mono', monospace;
-    }
-    h2.section-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 3rem;
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 5rem;
-      align-items: start;
-    }
-    .about-text p {
-      color: var(--muted);
-      line-height: 1.8;
-      font-size: 1.05rem;
-      margin-bottom: 1.2rem;
-    }
-    .about-text p strong { color: var(--text); font-weight: 500; }
-    .about-links { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 2rem; }
-    .about-link {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 1.2rem;
-      border: 1px solid var(--border);
-      border-radius: 0.3rem;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.85rem;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .about-link:hover { border-color: var(--accent); background: var(--tag-bg); }
-    .about-link span { color: var(--muted); font-size: 0.8rem; }
-
-    .skills-grid {
-      display: flex; flex-direction: column; gap: 1rem;
-    }
-    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 0.4rem; padding: 1.2rem 1.5rem; }
-    .skill-group-label {
-      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 0.8rem; font-family: 'DM Mono', monospace;
-    }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .skill-tag {
-      font-size: 0.75rem;
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.75rem;
-      border-radius: 0.2rem;
-      color: var(--muted);
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .skill-tag:hover { color: var(--text); border-color: var(--muted); }
-
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.25s, transform 0.25s;
-      text-decoration: none;
-      display: block;
-    }
-    .project-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 0.3s;
-    }
-    .project-card:hover { border-color: var(--border); transform: translateY(-3px); }
-    .project-card:hover::before { transform: scaleX(1); }
-    .project-card.featured {
-      grid-column: span 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-    }
-    .project-type {
-      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--accent); font-family: 'DM Mono', monospace; margin-bottom: 0.8rem;
-    }
-    .project-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.4rem; color: var(--text);
-      line-height: 1.2; margin-bottom: 0.8rem;
-    }
-    .project-card.featured .project-title { font-size: 2rem; }
-    .project-desc {
-      color: var(--muted); font-size: 0.875rem; line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
-    .project-tag {
-      font-size: 0.7rem; background: var(--tag-bg);
-      border: 1px solid var(--border);
-      padding: 0.2rem 0.65rem; border-radius: 0.2rem; color: var(--muted);
-    }
-    .project-footer {
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .project-link {
-      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--accent); display: flex; align-items: center; gap: 0.4rem;
-      text-decoration: none;
-    }
-    .project-arrow { transition: transform 0.2s; }
-    .project-card:hover .project-arrow { transform: translateX(4px); }
-    .project-highlight {
-      background: var(--tag-bg); border: 1px solid var(--border);
-      border-radius: 0.4rem; padding: 1.2rem 1.5rem;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .highlight-metric {
-      font-family: 'DM Serif Display', serif;
-      font-size: 3rem; color: var(--accent); line-height: 1;
-    }
-    .highlight-label {
-      font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.4;
-    }
-
-    /* Experience */
-    .experience-list { display: flex; flex-direction: column; gap: 0; }
-    .exp-item {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 3rem;
-      padding: 2.5rem 0;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.2s;
-    }
-    .exp-item:last-child { border-bottom: none; }
-    .exp-item:hover { background: rgba(200,245,66,0.015); }
-    .exp-meta { padding-top: 0.15rem; }
-    .exp-period {
-      font-size: 0.75rem; font-family: 'DM Mono', monospace;
-      color: var(--muted); margin-bottom: 0.5rem;
-    }
-    .exp-company { font-size: 0.85rem; color: var(--accent); font-weight: 500; }
-    .exp-location { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
-    .exp-role {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.3rem; color: var(--text); margin-bottom: 0.8rem;
-    }
-    .exp-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.75; }
-    .exp-desc li { margin-bottom: 0.4rem; list-style: none; padding-left: 1rem; position: relative; }
-    .exp-desc li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
-
-    /* Certificates */
-    .certs-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
-    }
-    .cert-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 0.4rem; padding: 1.5rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .cert-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .cert-issuer {
-      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--accent); font-family: 'DM Mono', monospace; margin-bottom: 0.6rem;
-    }
-    .cert-name { font-size: 0.95rem; color: var(--text); line-height: 1.35; }
-
-    /* Contact */
-    #contact { background: var(--surface); }
-    .contact-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
-    }
-    .contact-left h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.5rem, 4.5vw, 4rem);
-      line-height: 1.05; letter-spacing: -0.02em;
-      color: var(--text); margin-bottom: 1.5rem;
-    }
-    .contact-left h2 em { color: var(--accent); font-style: italic; }
-    .contact-left p { color: var(--muted); line-height: 1.7; font-size: 0.95rem; }
-    .contact-right { display: flex; flex-direction: column; gap: 1rem; }
-    .contact-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.2rem 1.5rem;
-      border: 1px solid var(--border); border-radius: 0.4rem;
-      text-decoration: none; color: var(--text);
-      font-size: 0.875rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .contact-item:hover { border-color: var(--accent); transform: translateX(4px); }
-    .contact-item-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
-
-    /* Footer */
-    footer {
-      padding: 2rem 3rem;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .footer-copy { font-size: 0.78rem; color: var(--muted); }
-    .footer-made { font-size: 0.78rem; color: var(--muted); font-family: 'DM Mono', monospace; }
-    .footer-made span { color: var(--accent); }
-
-    /* Fade in animations */
-    .fade-up {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-    /* Mobile */
-    @media (max-width: 768px) {
-      nav { padding: 1.2rem 1.5rem; }
-      .nav-links { display: none; }
-      section { padding: 4rem 1.5rem; }
-      #hero { padding: 7rem 1.5rem 4rem; }
-      .hero-grid, .about-grid, .contact-grid, .projects-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
-      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
-      .certs-grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Cursor -->
-  <div id="cursor"></div>
-  <div id="cursor-trail"></div>
-
-  <!-- Nav -->
-  <nav id="navbar">
-    <div class="nav-logo">PK</div>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <a href="https://github.com/rajputpritesh1" target="_blank" class="btn-ghost" style="padding:0.5rem 1.2rem; font-size:0.75rem;">GitHub ↗</a>
-  </nav>
-
-  <!-- Hero -->
-  <section id="hero">
-    <div class="hero-grid">
-      <div class="hero-left">
-        <div class="hero-badge">Available for work</div>
-        <h1 class="hero-title">
-          Pritesh<br/>
-          <em>Kumar</em>
-        </h1>
-        <p class="hero-desc">
-          Web Developer & ML Engineer building intelligent systems and clean interfaces. Specialising in NLP for low-resource Indian languages and medical image classification.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pritesh Kumar, full-stack developer</title>
+    <meta
+      name="description"
+      content="Pritesh Kumar builds hotel systems, online stores and SaaS products with Python, PHP, JavaScript and React."
+    />
+    <meta property="og:title" content="Pritesh Kumar, full-stack developer" />
+    <meta
+      property="og:description"
+      content="Hotel systems, online stores, SaaS and open-source CSS."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to projects</a>
+    <header class="nav-wrap">
+      <div class="nav">
+        <a class="logo" href="#top">Pritesh Kumar</a>
+        <nav id="site-nav" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+        </nav>
+        <div class="nav-end">
+          <a class="pill" href="#contact">Contact</a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1 aria-label="Pritesh Kumar">
+            <span class="line"
+              ><span class="ch" aria-hidden="true">P</span
+              ><span class="ch" aria-hidden="true">r</span
+              ><span class="ch" aria-hidden="true">i</span
+              ><span class="ch" aria-hidden="true">t</span
+              ><span class="ch" aria-hidden="true">e</span
+              ><span class="ch" aria-hidden="true">s</span
+              ><span class="ch" aria-hidden="true">h</span></span
+            ><span class="line l2"
+              ><span class="ch" aria-hidden="true">K</span
+              ><span class="ch" aria-hidden="true">u</span
+              ><span class="ch" aria-hidden="true">m</span
+              ><span class="ch" aria-hidden="true">a</span
+              ><span class="ch" aria-hidden="true">r</span></span
+            >
+          </h1>
+          <div class="hero-foot">
+            <p>
+              Full-stack developer in Tamil Nadu. I build booking engines,
+              online stores and SaaS products, from the first screen to the live
+              server.
+            </p>
+            <div class="actions">
+              <a class="btn solid" href="#work">See my work</a
+              ><a
+                class="btn"
+                href="https://github.com/rajputpritesh1"
+                target="_blank"
+                rel="noopener"
+                >GitHub profile</a
+              >
+            </div>
+          </div>
+        </div>
+        <figure class="hero-portrait">
+          <img
+            src="pritesh.jpeg"
+            alt="Pritesh Kumar in a navy blazer and cream sweater"
+            width="576"
+            height="768"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+      <div class="band" aria-hidden="true">
+        <div class="track">
+          <span>Python</span><i></i><span>PHP</span><i></i><span>Flask</span
+          ><i></i><span>Django</span><i></i><span>React</span><i></i
+          ><span>JavaScript</span><i></i><span>MySQL</span><i></i
+          ><span>PostgreSQL</span><i></i><span>Tailwind CSS</span><i></i
+          ><span>Razorpay</span><i></i><span>Python</span><i></i><span>PHP</span
+          ><i></i><span>Flask</span><i></i><span>Django</span><i></i
+          ><span>React</span><i></i><span>JavaScript</span><i></i
+          ><span>MySQL</span><i></i><span>PostgreSQL</span><i></i
+          ><span>Tailwind CSS</span><i></i><span>Razorpay</span><i></i>
+        </div>
+      </div>
+      <section class="facts" aria-label="Highlights">
+        <p><b>6+</b> applications delivered end to end on my own</p>
+        <p><b>99</b> CSS animations in my open-source library</p>
+        <p>
+          <b>33</b> pages in a custom admin panel, with no third-party admin
+          plugins
         </p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn-primary">View Projects</a>
-          <a href="mailto:contact.priteshrajput@gmail.com" class="btn-ghost">Get in Touch</a>
-        </div>
-      </div>
-      <div class="hero-right">
-        <div class="stat-card fade-up">
-          <div>
-            <div class="stat-number">10+</div>
-            <div class="stat-label">Research ML Projects</div>
-          </div>
-          <div class="stat-icon">🧬</div>
-        </div>
-        <div class="stat-card fade-up" style="transition-delay:0.1s">
-          <div>
-            <div class="stat-number">3+</div>
-            <div class="stat-label">Years of Web Development</div>
-          </div>
-          <div class="stat-icon">💻</div>
-        </div>
-        <div class="stat-card fade-up" style="transition-delay:0.2s">
-          <div>
-            <div class="stat-number">37</div>
-            <div class="stat-label">GitHub Repositories</div>
-          </div>
-          <div class="stat-icon">📦</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Ticker -->
-  <div class="ticker-wrap">
-    <div class="ticker">
-      <span>Web Development</span><span class="ticker-dot">◆</span>
-      <span>NLP Research</span><span class="ticker-dot">◆</span>
-      <span>Medical AI</span><span class="ticker-dot">◆</span>
-      <span>Bhojpuri NLP</span><span class="ticker-dot">◆</span>
-      <span>Flask & Django</span><span class="ticker-dot">◆</span>
-      <span>React & Tailwind</span><span class="ticker-dot">◆</span>
-      <span>Cancer Detection ML</span><span class="ticker-dot">◆</span>
-      <span>Full Stack</span><span class="ticker-dot">◆</span>
-      <span>Open to Work</span><span class="ticker-dot">◆</span>
-      <!-- Duplicate for seamless loop -->
-      <span>Web Development</span><span class="ticker-dot">◆</span>
-      <span>NLP Research</span><span class="ticker-dot">◆</span>
-      <span>Medical AI</span><span class="ticker-dot">◆</span>
-      <span>Bhojpuri NLP</span><span class="ticker-dot">◆</span>
-      <span>Flask & Django</span><span class="ticker-dot">◆</span>
-      <span>React & Tailwind</span><span class="ticker-dot">◆</span>
-      <span>Cancer Detection ML</span><span class="ticker-dot">◆</span>
-      <span>Full Stack</span><span class="ticker-dot">◆</span>
-      <span>Open to Work</span><span class="ticker-dot">◆</span>
-    </div>
-  </div>
-
-  <!-- About -->
-  <section id="about">
-    <div class="section-inner">
-      <p class="section-label">// 01 — About</p>
-      <h2 class="section-title">Code meets<br/>research.</h2>
-      <div class="about-grid">
-        <div class="about-text fade-up">
-          <p>
-            I'm a <strong>Web Developer and ML Engineer</strong> based in Bangalore, India, with a BCA from SHUATS, Prayagraj. My work sits at the intersection of practical web engineering and applied machine learning research.
-          </p>
-          <p>
-            I've contributed to <strong>10+ research-level ML projects</strong> for PhD-level researchers, focusing on medical image classification — particularly skin and lung cancer detection — improving upon published baseline accuracies from peer-reviewed papers.
-          </p>
-          <p>
-            My final year project tackled <strong>cyberbullying detection in Bhojpuri text</strong> — a genuinely low-resource Indic language. This is rare, meaningful NLP work that directly impacts regional online safety in Bihar and Eastern UP.
-          </p>
-          <p>
-            On the web side, I've shipped production tools — from internal branch search systems at K12 Techno Services to client-facing platforms — using Flask, Django, React, and WordPress.
-          </p>
-          <div class="about-links">
-            <a href="https://github.com/rajputpritesh1" target="_blank" class="about-link">
-              <div>
-                <div style="font-size:0.7rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.2rem;">GitHub</div>
-                <div>github.com/rajputpritesh1</div>
-              </div>
-              <span>↗</span>
-            </a>
-            <a href="https://www.linkedin.com/in/rajputpritesh1" target="_blank" class="about-link">
-              <div>
-                <div style="font-size:0.7rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.2rem;">LinkedIn</div>
-                <div>in/rajputpritesh1</div>
-              </div>
-              <span>↗</span>
-            </a>
-            <a href="mailto:contact.priteshrajput@gmail.com" class="about-link">
-              <div>
-                <div style="font-size:0.7rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.2rem;">Email</div>
-                <div>contact.priteshrajput@gmail.com</div>
-              </div>
-              <span>↗</span>
-            </a>
+        <p><b>95%</b> or more time saved by a branch search tool</p>
+      </section>
+      <section id="work" class="wrap">
+        <div class="sec-head">
+          <h2>Things I've built</h2>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button data-f="all" aria-pressed="true">All</button
+            ><button data-f="php" aria-pressed="false">PHP</button
+            ><button data-f="python" aria-pressed="false">Python</button
+            ><button data-f="js" aria-pressed="false">JavaScript</button>
           </div>
         </div>
-        <div class="skills-grid fade-up" style="transition-delay:0.15s">
-          <div class="skill-group">
-            <div class="skill-group-label">ML / AI</div>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">TensorFlow</span>
-              <span class="skill-tag">Keras</span>
-              <span class="skill-tag">Scikit-learn</span>
-              <span class="skill-tag">NLTK</span>
-              <span class="skill-tag">NLP</span>
-              <span class="skill-tag">TF-IDF</span>
-              <span class="skill-tag">CNN</span>
-              <span class="skill-tag">OpenCV</span>
-              <span class="skill-tag">Google Colab</span>
+        <p class="sr" id="status" role="status"></p>
+        <div class="posters">
+          <article class="poster blue" data-tags="php js" style="--i: 0">
+            <div class="p-head">
+              <h3>TIO Hotels</h3>
+              <p class="kind">Hotel booking and property management</p>
             </div>
-          </div>
-          <div class="skill-group">
-            <div class="skill-group-label">Web — Frontend</div>
-            <div class="skill-tags">
-              <span class="skill-tag">HTML5</span>
-              <span class="skill-tag">CSS3</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">React</span>
-              <span class="skill-tag">Tailwind CSS</span>
-              <span class="skill-tag">Bootstrap</span>
+            <div class="p-body">
+              <p>
+                A multi-step booking engine for a hill-station property with
+                seasonal pricing, live inventory, Razorpay payments and
+                automated guest emails. The admin side adds revenue analytics,
+                refunds, a chatbot and English, Tamil and Hindi.
+              </p>
+              <ul class="chips">
+                <li>PHP</li>
+                <li>MySQL</li>
+                <li>Razorpay</li>
+                <li>PHPMailer</li>
+                <li>JavaScript</li>
+              </ul>
+              <a
+                class="go"
+                href="http://tiokodaikanal.0hi.me/"
+                target="_blank"
+                rel="noopener"
+                >Visit the live site</a
+              >
             </div>
-          </div>
-          <div class="skill-group">
-            <div class="skill-group-label">Web — Backend</div>
-            <div class="skill-tags">
-              <span class="skill-tag">Flask</span>
-              <span class="skill-tag">Django</span>
-              <span class="skill-tag">REST APIs</span>
-              <span class="skill-tag">MySQL</span>
-              <span class="skill-tag">MongoDB</span>
-              <span class="skill-tag">WordPress</span>
+          </article>
+          <article class="poster lime" data-tags="php js" style="--i: 1">
+            <div class="p-head">
+              <h3>Shiv Shakti Maiti Udhyan</h3>
+              <p class="kind">Online store and farm stay</p>
             </div>
-          </div>
-          <div class="skill-group">
-            <div class="skill-group-label">Tools</div>
-            <div class="skill-tags">
-              <span class="skill-tag">Git</span>
-              <span class="skill-tag">GitHub</span>
-              <span class="skill-tag">VS Code</span>
-              <span class="skill-tag">Netlify</span>
-              <span class="skill-tag">Vercel</span>
-              <span class="skill-tag">Linux</span>
+            <div class="p-body">
+              <p>
+                Product variants, coupons, pincode shipping, invoice PDFs and
+                farm-stay bookings in one codebase, run from a 33-page admin
+                panel with sub-admin roles, OTP login and an audit log.
+              </p>
+              <ul class="chips">
+                <li>PHP</li>
+                <li>MySQL</li>
+                <li>PDO</li>
+                <li>Razorpay</li>
+                <li>JavaScript</li>
+              </ul>
+              <a
+                class="go"
+                href="https://shivshaktimaiti.com/"
+                target="_blank"
+                rel="noopener"
+                >Visit the store</a
+              >
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section id="projects">
-    <div class="section-inner">
-      <p class="section-label">// 02 — Projects</p>
-      <h2 class="section-title">Things I've<br/>built & researched.</h2>
-      <div class="projects-grid">
-
-        <!-- Featured -->
-        <div class="project-card featured fade-up">
-          <div>
-            <div class="project-type">🔬 Research Project — Final Year</div>
-            <div class="project-title">Cyberbullying Detection in Bhojpuri Text</div>
-            <div class="project-desc">
-              NLP pipeline for cyberbullying detection in Bhojpuri — a low-resource Indic language spoken by 60M+ people with limited digital NLP tooling. Applied TF-IDF vectorization with Logistic Regression on a custom-labeled dataset, addressing the unique challenges of regional dialect processing, code-mixing, and absent labeled corpora.
+          </article>
+          <article class="poster coral" data-tags="php" style="--i: 2">
+            <div class="p-head">
+              <h3>CDocsSign</h3>
+              <p class="kind">E-signature SaaS, in development</p>
             </div>
-            <div class="project-tags">
-              <span class="project-tag">NLP</span>
-              <span class="project-tag">TF-IDF</span>
-              <span class="project-tag">Logistic Regression</span>
-              <span class="project-tag">Flask</span>
-              <span class="project-tag">Low-resource Language</span>
-              <span class="project-tag">Python</span>
+            <div class="p-body">
+              <p>
+                Agreements and e-signatures for Indian SMBs, legal firms,
+                logistics companies and institutions, priced in rupees. Each
+                processed document gets a tamper-evident, audit-stamped PDF
+                certificate built around the IT Act, 2000.
+              </p>
+              <ul class="chips">
+                <li>PHP 8.5</li>
+                <li>MySQL</li>
+                <li>MariaDB</li>
+                <li>Apache</li>
+                <li>Nginx</li>
+              </ul>
             </div>
-            <div class="project-footer">
-              <a href="https://github.com/rajputpritesh1/cyberguard" target="_blank" class="project-link">
-                View on GitHub <span class="project-arrow">→</span>
-              </a>
+          </article>
+          <article class="poster violet" data-tags="js" style="--i: 3">
+            <div class="p-head">
+              <h3>Flux</h3>
+              <p class="kind">Open-source CSS library, in development</p>
             </div>
-          </div>
-          <div>
-            <div class="project-highlight" style="margin-bottom:1rem;">
-              <div class="highlight-metric">60M+</div>
-              <div class="highlight-label">Bhojpuri speakers — a severely underrepresented language in NLP research</div>
+            <div class="p-body">
+              <p>
+                99 scroll animations in 25 categories with zero dependencies.
+                Install it from jsDelivr, browse the docs on Vercel, and it
+                respects reduced-motion settings.
+              </p>
+              <ul class="chips">
+                <li>CSS3</li>
+                <li>PostCSS</li>
+                <li>JavaScript</li>
+                <li>npm</li>
+                <li>GitHub Actions</li>
+              </ul>
+              <a
+                class="go"
+                href="https://fluxanimation.vercel.app/"
+                target="_blank"
+                rel="noopener"
+                >Open the docs</a
+              >
             </div>
-            <div class="project-highlight">
-              <div class="highlight-metric">Novel</div>
-              <div class="highlight-label">One of very few cyberbullying detection systems built specifically for Bhojpuri text</div>
-            </div>
-          </div>
+          </article>
         </div>
-
-        <!-- Skin Cancer -->
-        <div class="project-card fade-up">
-          <div class="project-type">🧬 Medical AI — PhD Research</div>
-          <div class="project-title">Skin Cancer Classification</div>
-          <div class="project-desc">
-            Reproduced and improved upon published baseline models for skin lesion classification using CNN architectures. Improved model accuracy over the base paper through data augmentation, transfer learning, and hyperparameter tuning.
-          </div>
-          <div class="project-tags">
-            <span class="project-tag">CNN</span>
-            <span class="project-tag">TensorFlow</span>
-            <span class="project-tag">Keras</span>
-            <span class="project-tag">Transfer Learning</span>
-            <span class="project-tag">Medical Imaging</span>
-          </div>
-          <div class="project-footer">
-            <span style="font-size:0.75rem;color:var(--muted);">Research Collaboration</span>
-          </div>
-        </div>
-
-        <!-- Orchids Branch Tool -->
-        <div class="project-card fade-up" style="transition-delay:0.1s">
-          <div class="project-type">⚡ Production Tool — K12 Techno Services</div>
-          <div class="project-title">Orchids Branch Search Tool</div>
-          <div class="project-desc">
-            Designed and deployed an internal branch lookup tool that reduced agent location-finding time to under 2 seconds, directly improving customer support resolution speed and operational efficiency.
-          </div>
-          <div class="project-tags">
-            <span class="project-tag">Flask</span>
-            <span class="project-tag">Bootstrap</span>
-            <span class="project-tag">Python</span>
-            <span class="project-tag">Internal Tool</span>
-          </div>
-          <div class="project-footer">
-            <span style="font-size:0.75rem;color:var(--accent);">⚡ Under 2 second lookup</span>
-          </div>
-        </div>
-
-        <!-- Flipkart Sentiment -->
-        <div class="project-card fade-up" style="transition-delay:0.1s">
-          <div class="project-type">📊 NLP — Sentiment Analysis</div>
-          <div class="project-title">Flipkart Review Sentiment Analyser</div>
-          <div class="project-desc">
-            Web application that classifies customer reviews using VADER sentiment analysis, with real-time visualisations via Chart.js. Built with Flask and Bootstrap for a clean, responsive interface.
-          </div>
-          <div class="project-tags">
-            <span class="project-tag">VADER</span>
-            <span class="project-tag">Flask</span>
-            <span class="project-tag">Chart.js</span>
-            <span class="project-tag">Sentiment Analysis</span>
-            <span class="project-tag">NLP</span>
-          </div>
-          <div class="project-footer">
-            <a href="https://github.com/rajputpritesh1/flipkart-review-sentiment-analysis" target="_blank" class="project-link">
-              View on GitHub <span class="project-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Linkwaale -->
-        <div class="project-card fade-up" style="transition-delay:0.2s">
-          <div class="project-type">📱 Web + Mobile Platform</div>
-          <div class="project-title">Linkwaale Platform</div>
-          <div class="project-desc">
-            Built and optimised a full WordPress + WooCommerce platform, later converted into an Android app using Appmysite. Improved mobile responsiveness, navigation flow, and overall UX.
-          </div>
-          <div class="project-tags">
-            <span class="project-tag">WordPress</span>
-            <span class="project-tag">WooCommerce</span>
-            <span class="project-tag">Android</span>
-            <span class="project-tag">Responsive Design</span>
-          </div>
-          <div class="project-footer">
-            <span style="font-size:0.75rem;color:var(--muted);">Web → Mobile Conversion</span>
-          </div>
-        </div>
-
-        <!-- mlhelp -->
-        <div class="project-card fade-up" style="transition-delay:0.2s">
-          <div class="project-type">🌐 Open Source</div>
-          <div class="project-title">MLHelp — Resource Hub</div>
-          <div class="project-desc">
-            A curated, open-source resource hub for ML enthusiasts — datasets, research papers, projects, courses, certifications, and books in one place. Built for the community.
-          </div>
-          <div class="project-tags">
-            <span class="project-tag">Open Source</span>
-            <span class="project-tag">HTML</span>
-            <span class="project-tag">Community</span>
-            <span class="project-tag">Machine Learning</span>
-          </div>
-          <div class="project-footer">
-            <a href="https://github.com/rajputpritesh1/mlhelp" target="_blank" class="project-link">
-              View on GitHub <span class="project-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience -->
-  <section id="experience">
-    <div class="section-inner">
-      <p class="section-label">// 03 — Experience</p>
-      <h2 class="section-title">Where I've<br/>worked.</h2>
-      <div class="experience-list">
-
-        <div class="exp-item fade-up">
-          <div class="exp-meta">
-            <div class="exp-period">07/2025 — 02/2026</div>
-            <div class="exp-company">K12 Techno Services</div>
-            <div class="exp-location">Bangalore, India</div>
-          </div>
-          <div>
-            <div class="exp-role">Senior Executive</div>
-            <ul class="exp-desc">
-              <li>Designed and deployed internal Branch Search Tool, reducing agent location-finding time to under 2 seconds</li>
-              <li>Handled customer queries, issue resolution, and cross-team process coordination</li>
-              <li>Improved support workflow efficiency through internal tooling built with Flask and Bootstrap</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-item fade-up">
-          <div class="exp-meta">
-            <div class="exp-period">11/2024 — 05/2025</div>
-            <div class="exp-company">AdarshBridge Finance</div>
-            <div class="exp-location">Prayagraj, India</div>
-          </div>
-          <div>
-            <div class="exp-role">Software Developer Intern</div>
-            <ul class="exp-desc">
-              <li>Contributed to application development and internal technical processes in a fintech environment</li>
-              <li>Gained hands-on experience in real-world software delivery, code review, and team collaboration</li>
-              <li>Handled tasks with accuracy and professionalism across the development lifecycle</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-item fade-up">
-          <div class="exp-meta">
-            <div class="exp-period">01/2022 — 01/2023</div>
-            <div class="exp-company">Codigo Tecnica Corp</div>
-            <div class="exp-location">Remote, India</div>
-          </div>
-          <div>
-            <div class="exp-role">Freelance Web Designer & Developer</div>
-            <ul class="exp-desc">
-              <li>Designed and developed web applications for clients with a focus on usability and timely delivery</li>
-              <li>Collaborated with the IT team on project-based solutions across design and development phases</li>
-              <li>Delivered responsive, cross-browser compatible interfaces for multiple client projects</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Certificates -->
-  <section id="certificates">
-    <div class="section-inner">
-      <p class="section-label">// 04 — Certifications</p>
-      <h2 class="section-title">Credentials.</h2>
-      <div class="certs-grid">
-        <div class="cert-card fade-up">
-          <div class="cert-issuer">freeCodeCamp</div>
-          <div class="cert-name">Responsive Web Design</div>
-          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.6rem;line-height:1.5;">Hands-on experience building responsive, mobile-first websites using HTML and CSS.</p>
-        </div>
-        <div class="cert-card fade-up" style="transition-delay:0.1s">
-          <div class="cert-issuer">freeCodeCamp</div>
-          <div class="cert-name">Frontend Development Libraries</div>
-          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.6rem;line-height:1.5;">Modern frontend concepts and libraries for interactive, user-friendly interfaces.</p>
-        </div>
-        <div class="cert-card fade-up" style="transition-delay:0.2s">
-          <div class="cert-issuer">freeCodeCamp</div>
-          <div class="cert-name">Machine Learning with Python</div>
-          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.6rem;line-height:1.5;">Foundational ML concepts and Python-based implementation using Scikit-learn and TensorFlow.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact">
-    <div class="section-inner">
-      <div class="contact-grid">
-        <div class="contact-left fade-up">
-          <p class="section-label">// 05 — Contact</p>
-          <h2>Let's build<br/>something <em>great.</em></h2>
-          <p>Open to web development roles, ML engineering positions, and research collaborations. Based in Bangalore — available immediately.</p>
-        </div>
-        <div class="contact-right fade-up" style="transition-delay:0.15s">
-          <a href="mailto:contact.priteshrajput@gmail.com" class="contact-item">
+        <h3 class="more-title">More projects</h3>
+        <ul class="more">
+          <li data-tags="python">
+            <h4>Orchids Branch Search</h4>
+            <p>
+              Cut the time support agents needed to find a school branch from
+              minutes to under 10 seconds. The whole support team uses it.
+            </p>
+            <span>Python, Flask, Bootstrap</span>
+          </li>
+          <li data-tags="python js">
+            <h4>Loan Management System</h4>
+            <p>
+              Interface, application workflows and database for a finance
+              company&#x27;s internal operations. In development.
+            </p>
+            <span>Django, PostgreSQL, JavaScript</span>
+          </li>
+          <li data-tags="php js">
+            <h4>
+              <a
+                class=""
+                href="https://mynikki.in/"
+                target="_blank"
+                rel="noopener"
+                >Mynikki</a
+              >
+            </h4>
+            <p>A storefront with catalogue, cart, wishlist and returns.</p>
+            <span>PHP, MySQL, JavaScript</span>
+          </li>
+          <li data-tags="php js">
+            <h4>
+              <a
+                href="https://heritageyatra.com/"
+                target="_blank"
+                rel="noopener"
+                >Heritage Yatra</a
+              >
+            </h4>
+            <p>
+              Dynamic pilgrimage and spiritual tourism platform with a custom
+              password-protected JSON flat-file CMS.
+            </p>
+            <span>PHP, Tailwind CSS, JavaScript</span>
+          </li>
+          <li data-tags="python js">
+            <h4>
+              <a
+                href="https://www.cognisutra.in/"
+                target="_blank"
+                rel="noopener"
+                >Cognisutra</a
+              >
+            </h4>
+            <p>
+              Multi-page website for my web development and AI solutions company
+              with services, tools, blog and project showcase.
+            </p>
+            <span>Python, Tailwind CSS, JavaScript, Vercel</span>
+          </li>
+          <li data-tags="js">
+            <h4>
+              <a
+                href="https://hearingdiagnostichub.com/"
+                target="_blank"
+                rel="noopener"
+                >HDH Clinic</a
+              >
+            </h4>
+            <p>
+              17-page website for a hearing and speech clinic in Chhindwara with
+              a chatbot, WhatsApp integration, gallery, blog and maps.
+            </p>
+            <span>HTML5, Tailwind CSS, JavaScript</span>
+          </li>
+          <li data-tags="js">
+            <h4>
+              <a
+                href="https://theverdon.vercel.app/"
+                target="_blank"
+                rel="noopener"
+                >The Verdon Real Estate</a
+              >
+            </h4>
+            <p>
+              Real estate property showcase with gallery, floor plans, amenities
+              listing, location map and enquiry forms.
+            </p>
+            <span>HTML5, CSS3, JavaScript, Vercel</span>
+          </li>
+          <li data-tags="js">
+            <h4>
+              <a
+                href="https://nutan-traders.vercel.app/"
+                target="_blank"
+                rel="noopener"
+                >Nutan Traders</a
+              >
+            </h4>
+            <p>
+              Business website for a trading company with product listings,
+              company profile, quote forms and SEO optimization.
+            </p>
+            <span>HTML5, Tailwind CSS, JavaScript, Vercel</span>
+          </li>
+          <li data-tags="js">
+            <h4>
+              <a
+                href="https://rajputpritesh1.github.io/explore-ercaud/"
+                target="_blank"
+                rel="noopener"
+                >Explore Yercaud</a
+              >
+            </h4>
+            <p>
+              Travel and exploration guide for Yercaud, Tamil Nadu showcasing
+              attractions, stays and hill-station experiences.
+            </p>
+            <span>HTML5, CSS3, JavaScript</span>
+          </li>
+        </ul>
+      </section>
+      <section id="experience" class="wrap">
+        <div class="sec-head"><h2>Where I've worked</h2></div>
+        <ol class="jobs">
+          <li>
+            <time>Mar 2026 to present</time>
             <div>
-              <div class="contact-item-label">Email</div>
-              <div>contact.priteshrajput@gmail.com</div>
+              <h3>Duty Manager and Tech Lead, PMS build</h3>
+              <p class="org">
+                TIO, The Indian Origin Hotels &amp; Resorts, Yercaud
+              </p>
+              <p>
+                Run front office and reservations for a 68-room property while
+                building its hotel PMS and e-commerce platform.
+              </p>
             </div>
-            <span style="color:var(--accent)">↗</span>
-          </a>
-          <a href="tel:+918544685939" class="contact-item">
+          </li>
+          <li>
+            <time>Jul 2025 to Feb 2026</time>
             <div>
-              <div class="contact-item-label">Phone</div>
-              <div>+91 85446 85939</div>
+              <h3>Senior Executive, Customer Support</h3>
+              <p class="org">K12 Techno Services, Bengaluru</p>
+              <p>
+                Built and deployed the branch search tool on my own, and handled
+                parent queries and escalations across 100+ branches.
+              </p>
             </div>
-            <span style="color:var(--accent)">↗</span>
-          </a>
-          <a href="https://github.com/rajputpritesh1" target="_blank" class="contact-item">
+          </li>
+          <li>
+            <time>Nov 2024 to May 2025</time>
             <div>
-              <div class="contact-item-label">GitHub</div>
-              <div>github.com/rajputpritesh1</div>
+              <h3>Software Developer Intern</h3>
+              <p class="org">AdarshBridge Finance, Prayagraj</p>
+              <p>
+                Built a loan management web app with Django and PostgreSQL,
+                delivering the full assigned scope.
+              </p>
             </div>
-            <span style="color:var(--accent)">↗</span>
-          </a>
-          <a href="https://www.linkedin.com/in/rajputpritesh1" target="_blank" class="contact-item">
+          </li>
+          <li>
+            <time>Jan 2022 to Jan 2023</time>
             <div>
-              <div class="contact-item-label">LinkedIn</div>
-              <div>in/rajputpritesh1</div>
+              <h3>Freelance Web Developer</h3>
+              <p class="org">Codigo Tecnica Corporation, remote</p>
+              <p>
+                Designed and maintained 10+ client websites and turned one
+                content platform into an Android app, lifting engagement by 30%.
+              </p>
             </div>
-            <span style="color:var(--accent)">↗</span>
-          </a>
+          </li>
+        </ol>
+      </section>
+      <section id="skills" class="skills">
+        <div class="wrap">
+          <div class="sec-head"><h2>What I work with</h2></div>
+          <div class="skill-grid">
+            <div class="skill">
+              <h3>Languages and frameworks</h3>
+              <ul class="chips">
+                <li>Python</li>
+                <li>PHP</li>
+                <li>JavaScript</li>
+                <li>C</li>
+                <li>C++</li>
+                <li>Django</li>
+                <li>Flask</li>
+                <li>React</li>
+                <li>Tailwind CSS</li>
+                <li>Bootstrap</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>REST APIs</li>
+              </ul>
+            </div>
+            <div class="skill">
+              <h3>Data and deployment</h3>
+              <ul class="chips">
+                <li>MySQL</li>
+                <li>PostgreSQL</li>
+                <li>MongoDB Atlas</li>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>Linux</li>
+                <li>Vercel</li>
+                <li>Netlify</li>
+                <li>Render</li>
+              </ul>
+            </div>
+            <div class="skill">
+              <h3>AI and data science</h3>
+              <ul class="chips">
+                <li>TensorFlow</li>
+                <li>Keras</li>
+                <li>PyTorch</li>
+                <li>Scikit-learn</li>
+                <li>BERT</li>
+                <li>LSTM</li>
+                <li>SVM</li>
+                <li>XGBoost</li>
+                <li>VADER</li>
+                <li>TF-IDF</li>
+                <li>Pandas</li>
+                <li>NumPy</li>
+                <li>Matplotlib</li>
+                <li>OpenCV</li>
+              </ul>
+            </div>
+            <div class="skill">
+              <h3>Tools and integrations</h3>
+              <ul class="chips">
+                <li>Razorpay</li>
+                <li>PHPMailer</li>
+                <li>SMTP</li>
+                <li>WordPress</li>
+                <li>WooCommerce</li>
+                <li>Elementor</li>
+                <li>AppMySite</li>
+                <li>Kaggle</li>
+                <li>CVAT</li>
+                <li>Jupyter</li>
+                <li>Colab</li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-copy">© 2026 Pritesh Kumar. All rights reserved.</div>
-    <div class="footer-made">Built with <span>♥</span> in Bangalore</div>
-  </footer>
-
-  <script>
-    // Custom cursor
-    const cursor = document.getElementById('cursor');
-    const trail = document.getElementById('cursor-trail');
-    let mx = 0, my = 0, tx = 0, ty = 0;
-
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
-    });
-
-    function animateTrail() {
-      tx += (mx - tx) * 0.12;
-      ty += (my - ty) * 0.12;
-      trail.style.transform = `translate(${tx}px, ${ty}px) translate(-50%,-50%)`;
-      requestAnimationFrame(animateTrail);
-    }
-    animateTrail();
-
-    // Cursor grow on hover
-    document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursor.style.width = '20px';
-        cursor.style.height = '20px';
-        cursor.style.background = 'transparent';
-        cursor.style.border = '2px solid var(--accent)';
-      });
-      el.addEventListener('mouseleave', () => {
-        cursor.style.width = '12px';
-        cursor.style.height = '12px';
-        cursor.style.background = 'var(--accent)';
-        cursor.style.border = 'none';
-      });
-    });
-
-    // Nav scroll
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
-    });
-
-    // Fade up on scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-    // Immediately trigger hero stats
-    setTimeout(() => {
-      document.querySelectorAll('#hero .fade-up').forEach((el, i) => {
-        setTimeout(() => el.classList.add('visible'), i * 120);
-      });
-    }, 300);
-  </script>
-</body>
+      </section>
+      <section class="wrap learn">
+        <div>
+          <h2>Certificates and recognition</h2>
+          <ul class="awards">
+            <li>
+              <strong>Fundamentals of Deep Learning</strong
+              ><span>NVIDIA, 2025</span>
+            </li>
+            <li>
+              <strong>Machine Learning with Python</strong
+              ><span>freeCodeCamp, 2025</span>
+            </li>
+            <li>
+              <strong>Networking Basics</strong
+              ><span>Cisco Networking Academy, 2025</span>
+            </li>
+            <li>
+              <strong>Frontend Libraries and Responsive Web Design</strong
+              ><span>freeCodeCamp, 2024</span>
+            </li>
+            <li>
+              <strong>1st rank, Science Day Quiz</strong
+              ><span>SHUATS, 2025</span>
+            </li>
+            <li>
+              <strong>Tech coordinator, AI faculty programme</strong
+              ><span>With IIT Roorkee, 2025</span>
+            </li>
+            <li>
+              <strong>Hacktoberfest contributor</strong
+              ><span>2023 and 2024</span>
+            </li>
+          </ul>
+        </div>
+        <aside>
+          <h2>Education</h2>
+          <p class="deg">Bachelor of Computer Applications</p>
+          <p>SHUATS, Prayagraj, 2022 to 2025</p>
+          <h2>Languages I speak</h2>
+          <p>
+            Hindi (native), English (proficient), Tamil (basic), Bengali and
+            Bhojpuri (conversational)
+          </p>
+        </aside>
+      </section>
+      <section id="contact" class="contact">
+        <h2>Let's build something.</h2>
+        <p>Have a project or a developer role in mind? Write to me.</p>
+        <a class="mail" href="mailto:contact.priteshrajput@gmail.com"
+          >contact.priteshrajput<wbr />@gmail.com</a
+        >
+        <div class="actions">
+          <button
+            class="btn solid"
+            id="copy"
+            data-mail="contact.priteshrajput@gmail.com"
+          >
+            Copy email</button
+          ><a
+            class="btn"
+            href="https://linkedin.com/in/rajputpritesh1"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          ><a
+            class="btn"
+            href="https://github.com/rajputpritesh1"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>© 2026 Pritesh Kumar</p>
+      <a href="#top">Back to top</a>
+    </footer>
+    <script src="assets/script.js"></script>
+  </body>
 </html>
