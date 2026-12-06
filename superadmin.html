@@ -21,7 +21,6 @@
           <input type="file" id="file-import" accept=".json,application/json" hidden />
           <button type="button" class="btn-sm" id="btn-download">Download JSON</button>
           <a class="btn-sm" href="index.html?preview=draft" target="_blank" rel="noopener">Preview Draft</a>
-          <button type="button" class="btn-sm" id="btn-upload-asset">Upload Asset</button>
           <button type="button" class="btn-sm" id="btn-github">Publish GitHub</button>
           <button type="button" class="btn-sm primary" id="btn-save-file">Save to portfolio.json</button>
         </div>
@@ -33,12 +32,11 @@
         <nav class="tabs" id="tabs">
           <button type="button" data-tab="hero" aria-selected="true">Hero &amp; Site</button>
           <button type="button" data-tab="highlights">Marquee &amp; Facts</button>
-          <button type="button" data-tab="featured">Featured &amp; Filters</button>
+          <button type="button" data-tab="featured">Featured Projects</button>
           <button type="button" data-tab="more">More Projects</button>
           <button type="button" data-tab="experience">Experience</button>
           <button type="button" data-tab="skills">Skills</button>
           <button type="button" data-tab="learning">Awards &amp; Education</button>
-          <button type="button" data-tab="extras">GitHub &amp; Testimonials</button>
           <button type="button" data-tab="contact">Contact &amp; Footer</button>
           <button type="button" data-tab="raw">Raw JSON</button>
         </nav>
@@ -66,7 +64,7 @@
         </p>
         <div class="field-grid">
           <label>Owner <input type="text" id="gh-owner" value="rajputpritesh1" required /></label>
-          <label>Repository <input type="text" id="gh-repo" value="portfolio" required /></label>
+          <label>Repository <input type="text" id="gh-repo" value="rajputpritesh1.github.io" required /></label>
           <label>Branch <input type="text" id="gh-branch" value="main" required /></label>
           <label>File path <input type="text" id="gh-path" value="data/portfolio.json" required /></label>
         </div>
@@ -81,40 +79,6 @@
         <div class="modal-foot">
           <span class="gh-status" id="gh-status"></span>
           <button type="submit" class="btn-sm primary" id="gh-submit">Commit &amp; Push</button>
-        </div>
-      </form>
-    </dialog>
-
-    <dialog class="modal" id="asset-modal">
-      <form method="dialog" class="modal-card" id="asset-form">
-        <div class="modal-head">
-          <h2>Upload Asset to GitHub</h2>
-          <button type="button" class="icon-btn" id="close-asset" aria-label="Close">×</button>
-        </div>
-        <p class="modal-desc">
-          Upload project screenshots, a new portrait, or a PDF resume directly to your GitHub repository.
-        </p>
-        <div class="field-grid">
-          <label>Owner <input type="text" id="asset-owner" value="rajputpritesh1" required /></label>
-          <label>Repository <input type="text" id="asset-repo" value="portfolio" required /></label>
-          <label>Branch <input type="text" id="asset-branch" value="main" required /></label>
-          <label>Target repo path <input type="text" id="asset-path" placeholder="assets/screenshots/project.png" required /></label>
-        </div>
-        <label class="full">
-          Choose file (image or PDF)
-          <input type="file" id="asset-file" accept="image/*,.pdf" required />
-        </label>
-        <label class="full">
-          Personal Access Token (repo contents write scope)
-          <input type="password" id="asset-token" placeholder="github_pat_..." required />
-        </label>
-        <label class="full">
-          Commit message
-          <input type="text" id="asset-msg" value="Upload portfolio asset via superadmin" required />
-        </label>
-        <div class="modal-foot">
-          <span class="gh-status" id="asset-status"></span>
-          <button type="submit" class="btn-sm primary" id="asset-submit">Upload &amp; Commit</button>
         </div>
       </form>
     </dialog>

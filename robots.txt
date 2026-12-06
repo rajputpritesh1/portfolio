@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /superadmin.html
-
-Sitemap: https://rajputpritesh1.github.io/portfolio/sitemap.xml

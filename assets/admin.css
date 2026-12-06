@@ -52,18 +52,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;bac
 .field-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.84rem;color:var(--soft)}
 label.full{grid-column:1 / -1}
-input[type=text],input[type=url],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;font:500 .94rem/1.45 Body,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;transition:border-color .15s,background .15s}
+input[type=text],input[type=url],input[type=email],input[type=password],select,textarea{width:100%;font:500 .94rem/1.45 Body,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;transition:border-color .15s,background .15s}
 input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--blue);outline:none}
 textarea{min-height:84px;resize:vertical}
 textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;min-height:460px;line-height:1.5}
-
-.toggle-line{display:flex;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);font-size:.88rem;font-weight:600;cursor:pointer}
-.toggle-line input{width:auto;accent-color:var(--blue)}
-
-.sub-box{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--paper)}
-.sub-box summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink);list-style:none}
-.sub-box summary::-webkit-details-marker{display:none}
-.sub-box[open] summary{margin-bottom:12px;color:var(--blue)}
 
 .check-row{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
 .check-pill{display:inline-flex;flex-direction:row;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);font-size:.84rem;font-weight:600;cursor:pointer}
