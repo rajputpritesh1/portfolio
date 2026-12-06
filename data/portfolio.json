@@ -3,7 +3,10 @@
     "title": "Pritesh Kumar, full-stack developer",
     "description": "Pritesh Kumar builds hotel systems, online stores and SaaS products with Python, PHP, JavaScript and React.",
     "ogTitle": "Pritesh Kumar, full-stack developer",
-    "ogDescription": "Hotel systems, online stores, SaaS and open-source CSS."
+    "ogDescription": "Hotel systems, online stores, SaaS and open-source CSS.",
+    "ogImage": "pritesh.jpeg",
+    "url": "https://rajputpritesh1.github.io/portfolio/",
+    "twitterCard": "summary_large_image"
   },
   "nav": {
     "brand": "Pritesh Kumar",
@@ -27,6 +30,10 @@
   "hero": {
     "firstName": "Pritesh",
     "lastName": "Kumar",
+    "availability": {
+      "show": true,
+      "label": "Open to full-stack roles & freelance builds"
+    },
     "bio": "Full-Stack Developer with experience in designing, developing, and deploying scalable web applications, booking platforms, e-commerce solutions, and SaaS products.",
     "primaryAction": {
       "label": "See my work",
@@ -36,6 +43,10 @@
       "label": "GitHub profile",
       "href": "https://github.com/rajputpritesh1",
       "external": true
+    },
+    "resumeAction": {
+      "label": "Print / Save CV",
+      "href": "#print-cv"
     },
     "image": "pritesh.jpeg",
     "imageAlt": "Pritesh Kumar in a navy blazer and cream sweater"
@@ -97,7 +108,7 @@
       {
         "title": "Shiv Shakti Maiti Udhyan",
         "kind": "Online store and farm stay",
-        "description": "Heritage Yatra is a fully dynamic spiritual tourism website built for a travel agency based in Prayagraj, Uttar Pradesh. It specializes in pilgrimage, heritage, and Kumbh Mela tours across India.",
+        "description": "Product variants, coupons, pincode shipping, invoice PDFs and farm-stay bookings in one codebase, run from a 33-page admin panel with sub-admin roles, OTP login and an audit log.",
         "chips": [
           "PHP",
           "MySQL",
@@ -114,7 +125,14 @@
         ],
         "theme": "blue",
         "linkLabel": "Visit the store",
-        "linkUrl": "https://shivshaktimaiti.com/"
+        "linkUrl": "https://shivshaktimaiti.com/",
+        "repoUrl": "",
+        "image": "",
+        "caseStudy": {
+          "challenge": "Combine an e-commerce store with farm-stay reservations and multi-staff operations without relying on off-the-shelf plugins.",
+          "solution": "Built a unified PHP/MySQL PDO architecture with Razorpay checkout, pincode-based shipping rules, generated invoice PDFs, OTP authentication, and role-based sub-admin access.",
+          "impact": "Delivered a 33-page custom admin panel with full audit logging across orders, inventory, and stay bookings."
+        }
       },
       {
         "title": "Heritage Yatra",
@@ -125,20 +143,28 @@
           "PHP",
           "HTML",
           "CSS",
-          "JS",
+          "Tailwind CSS",
           "Responsive"
         ],
         "tags": [
+          "php",
           "js"
         ],
         "theme": "lime",
         "linkLabel": "Visit site",
-        "linkUrl": "https://heritageyatra.com/"
+        "linkUrl": "https://heritageyatra.com/",
+        "repoUrl": "",
+        "image": "",
+        "caseStudy": {
+          "challenge": "Enable non-technical travel operators to update pilgrimage packages, itineraries, and seasonal Kumbh Mela offerings quickly.",
+          "solution": "Created a fast PHP + Tailwind CSS site backed by a custom password-protected JSON flat-file CMS with zero database setup overhead.",
+          "impact": "Allows instant package updates and responsive mobile enquiry capture for travelers across India."
+        }
       },
       {
         "title": "Handivive",
         "kind": "Web application",
-        "description": "Bone Inlay & Mother of Pearl Exquisite, handcrafted luxury furniture & decor. Made by master artisans in India and shipped with insured wood-crating worldwide.",
+        "description": "Bone Inlay & Mother of Pearl handcrafted luxury furniture & decor showcase. Built for master artisans in India with international inquiry and catalog workflows.",
         "chips": [
           "JavaScript",
           "PHP",
@@ -147,7 +173,7 @@
           "Bootstrap",
           "HTML",
           "CSS",
-          "Github"
+          "GitHub"
         ],
         "tags": [
           "js",
@@ -155,13 +181,72 @@
         ],
         "theme": "coral",
         "linkLabel": "Visit site",
-        "linkUrl": "https://handivive.com/"
+        "linkUrl": "https://handivive.com/",
+        "repoUrl": "",
+        "image": "",
+        "caseStudy": {
+          "challenge": "Present high-detail handcrafted furniture and export shipping information cleanly to international buyers.",
+          "solution": "Structured a responsive catalog with API-backed inquiry forms and optimized media delivery on Hostinger.",
+          "impact": "Streamlined product discovery and global buyer enquiries with insured wood-crating details."
+        }
       }
     ],
     "more": [
       {
+        "title": "TIO Hotels",
+        "url": "http://tiokodaikanal.0hi.me/",
+        "repoUrl": "",
+        "description": "Multi-step hotel booking engine for a hill-station property with seasonal pricing, live inventory, Razorpay payments, automated guest emails, revenue analytics, chatbot, and English/Tamil/Hindi support.",
+        "stack": "PHP, MySQL, Razorpay, PHPMailer, JavaScript",
+        "tags": [
+          "php",
+          "js"
+        ],
+        "caseStudy": {
+          "challenge": "Replace fragmented manual booking workflows for a 68-room property with seasonal rates and multi-language guests.",
+          "solution": "Engineered a multi-step booking engine with live inventory checks, Razorpay integration, PHPMailer confirmations, and an analytics + refund admin dashboard.",
+          "impact": "Centralized front-office reservations and direct online bookings across three languages."
+        }
+      },
+      {
+        "title": "Orchids Branch Search",
+        "url": "",
+        "repoUrl": "",
+        "description": "Internal support tool that cut the time support agents needed to look up school branch details from minutes to under 10 seconds across 100+ branches.",
+        "stack": "Python, Flask, Bootstrap",
+        "tags": [
+          "python"
+        ],
+        "caseStudy": {
+          "challenge": "Support executives spent minutes searching scattered spreadsheets while handling live parent calls across 100+ school branches.",
+          "solution": "Built and deployed a fast Flask search tool indexing branch details, contacts, and escalation routes.",
+          "impact": "Reduced lookup time by 95%+ (from minutes to under 10 seconds) for the entire support team."
+        }
+      },
+      {
+        "title": "Flux",
+        "url": "https://fluxanimation.vercel.app/",
+        "repoUrl": "https://github.com/rajputpritesh1",
+        "description": "Open-source CSS library featuring 99 scroll animations across 25 categories with zero dependencies, jsDelivr distribution, and prefers-reduced-motion support.",
+        "stack": "CSS3, PostCSS, JavaScript, npm, GitHub Actions",
+        "tags": [
+          "js"
+        ]
+      },
+      {
+        "title": "CDocsSign",
+        "url": "",
+        "repoUrl": "",
+        "description": "E-signature SaaS in development for Indian SMBs, legal firms, and institutions, generating tamper-evident, audit-stamped PDF certificates aligned with the IT Act, 2000.",
+        "stack": "PHP 8.5, MySQL, MariaDB, Apache, Nginx",
+        "tags": [
+          "php"
+        ]
+      },
+      {
         "title": "HDH Clinic",
         "url": "https://hearingdiagnostichub.com/",
+        "repoUrl": "",
         "description": "17-page website for a hearing and speech clinic in Chhindwara with a chatbot, WhatsApp integration, gallery, blog and maps.",
         "stack": "HTML5, Tailwind CSS, JavaScript",
         "tags": [
@@ -171,6 +256,7 @@
       {
         "title": "The Verdon Real Estate",
         "url": "https://theverdon.vercel.app/",
+        "repoUrl": "",
         "description": "Real estate property showcase with gallery, floor plans, amenities listing, location map and enquiry forms.",
         "stack": "HTML5, CSS3, JavaScript, Vercel",
         "tags": [
@@ -180,6 +266,7 @@
       {
         "title": "Nutan Traders",
         "url": "https://nutan-traders.vercel.app/",
+        "repoUrl": "",
         "description": "Business website for a trading company with product listings, company profile, quote forms and SEO optimization.",
         "stack": "HTML5, Tailwind CSS, JavaScript, Vercel",
         "tags": [
@@ -189,6 +276,7 @@
       {
         "title": "Explore Yercaud",
         "url": "https://rajputpritesh1.github.io/explore-ercaud/",
+        "repoUrl": "https://github.com/rajputpritesh1/explore-ercaud",
         "description": "Travel and exploration guide for Yercaud, Tamil Nadu showcasing attractions, stays and hill-station experiences.",
         "stack": "HTML5, CSS3, JavaScript",
         "tags": [
@@ -197,11 +285,18 @@
       }
     ]
   },
+  "github": {
+    "enabled": true,
+    "username": "rajputpritesh1",
+    "heading": "Open source on GitHub",
+    "subtitle": "Live public repositories synced from GitHub.",
+    "maxRepos": 4
+  },
   "experience": {
     "heading": "Where I've worked",
     "items": [
       {
-        "period": "Mar 2026 to July",
+        "period": "Mar 2026 to July 2026",
         "role": "Duty Manager and Tech Lead, PMS build",
         "org": "TIO, The Indian Origin Hotels & Resorts, Yercaud",
         "summary": "Managed daily hotel operations, front office activities, guest relations, staff coordination, and service quality to ensure smooth operations. Led PMS (Property Management System) development and implementation, coordinating technical requirements and improving hotel operational workflows. Supervised team performance, handled guest escalations, monitored room inventory, and coordinated with departments to enhance operational efficiency."
@@ -253,11 +348,12 @@
           "MySQL",
           "PostgreSQL",
           "MongoDB Atlas",
+          "Git",
           "GitHub",
           "Linux",
           "Vercel",
-          "PHP",
-          "API"
+          "Netlify",
+          "Hostinger"
         ]
       },
       {
@@ -333,7 +429,11 @@
     "educationDegree": "Bachelor of Computer Applications",
     "educationDetails": "SHUATS, Prayagraj, 2022 to 2025",
     "languagesHeading": "Languages I speak",
-    "languagesDetails": "Hindi, English, Tamil (basic), Bengali (conversational)"
+    "languagesDetails": "Hindi (native), English (proficient), Tamil (basic), Bengali and Bhojpuri (conversational)"
+  },
+  "testimonials": {
+    "heading": "Client & team notes",
+    "items": []
   },
   "contact": {
     "heading": "Let's build something.",
@@ -349,7 +449,13 @@
         "label": "GitHub",
         "url": "https://github.com/rajputpritesh1"
       }
-    ]
+    ],
+    "form": {
+      "enabled": true,
+      "endpoint": "",
+      "heading": "Send a quick brief",
+      "submitLabel": "Send message"
+    }
   },
   "footer": {
     "copyright": "© 2026 Pritesh Kumar",

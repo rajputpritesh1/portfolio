@@ -8,13 +8,47 @@
       name="description"
       content="Pritesh Kumar builds hotel systems, online stores and SaaS products with Python, PHP, JavaScript and React."
     />
+    <link rel="canonical" href="https://rajputpritesh1.github.io/portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rajputpritesh1.github.io/portfolio/" />
     <meta property="og:title" content="Pritesh Kumar, full-stack developer" />
     <meta
       property="og:description"
       content="Hotel systems, online stores, SaaS and open-source CSS."
     />
+    <meta property="og:image" content="pritesh.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pritesh Kumar, full-stack developer" />
+    <meta
+      name="twitter:description"
+      content="Hotel systems, online stores, SaaS and open-source CSS."
+    />
+    <meta name="twitter:image" content="pritesh.jpeg" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('portfolio_theme');
+          const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        } catch {}
+      })();
+    </script>
     <link rel="stylesheet" href="assets/style.css" />
+    <script type="application/ld+json" id="person-ld">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Pritesh Kumar",
+        "jobTitle": "Full-Stack Developer",
+        "url": "https://rajputpritesh1.github.io/portfolio/",
+        "email": "mailto:contact.priteshrajput@gmail.com",
+        "sameAs": [
+          "https://github.com/rajputpritesh1",
+          "https://linkedin.com/in/rajputpritesh1"
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#work">Skip to projects</a>
@@ -27,6 +61,17 @@
           <a href="#skills">Skills</a>
         </nav>
         <div class="nav-end">
+          <button
+            class="theme-btn"
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            aria-pressed="false"
+            title="Switch theme"
+          >
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span class="theme-label">Dark</span>
+          </button>
           <a class="pill" href="#contact">Contact</a>
           <button
             class="nav-toggle"
@@ -42,6 +87,10 @@
     <main id="top">
       <section class="hero">
         <div class="hero-copy">
+          <p class="avail-pill" id="avail-pill">
+            <i aria-hidden="true"></i>
+            <span>Open to full-stack roles &amp; freelance builds</span>
+          </p>
           <h1 aria-label="Pritesh Kumar">
             <span class="line"
               ><span class="ch" aria-hidden="true">P</span
@@ -61,9 +110,9 @@
           </h1>
           <div class="hero-foot">
             <p>
-              Full-stack developer in Tamil Nadu. I build booking engines,
-              online stores and SaaS products, from the first screen to the live
-              server.
+              Full-Stack Developer with experience in designing, developing, and
+              deploying scalable web applications, booking platforms, e-commerce
+              solutions, and SaaS products.
             </p>
             <div class="actions">
               <a class="btn solid" href="#work">See my work</a
@@ -73,6 +122,8 @@
                 target="_blank"
                 rel="noopener"
                 >GitHub profile</a
+              ><a class="btn resume-btn" id="resume-btn" href="#print-cv"
+                >Print / Save CV</a
               >
             </div>
           </div>
@@ -94,15 +145,17 @@
           ><i></i><span>Django</span><i></i><span>React</span><i></i
           ><span>JavaScript</span><i></i><span>MySQL</span><i></i
           ><span>PostgreSQL</span><i></i><span>Tailwind CSS</span><i></i
-          ><span>Razorpay</span><i></i><span>Python</span><i></i><span>PHP</span
+          ><span>Razorpay</span><i></i><span>Machine Learning</span><i></i
+          ><span>Bootstrap</span><i></i><span>Python</span><i></i><span>PHP</span
           ><i></i><span>Flask</span><i></i><span>Django</span><i></i
           ><span>React</span><i></i><span>JavaScript</span><i></i
           ><span>MySQL</span><i></i><span>PostgreSQL</span><i></i
-          ><span>Tailwind CSS</span><i></i><span>Razorpay</span><i></i>
+          ><span>Tailwind CSS</span><i></i><span>Razorpay</span><i></i
+          ><span>Machine Learning</span><i></i><span>Bootstrap</span><i></i>
         </div>
       </div>
       <section class="facts" aria-label="Highlights">
-        <p><b>6+</b> applications delivered end to end on my own</p>
+        <p><b>10+</b> applications delivered end to end on my own</p>
         <p><b>99</b> CSS animations in my open-source library</p>
         <p>
           <b>33</b> pages in a custom admin panel, with no third-party admin
@@ -113,44 +166,30 @@
       <section id="work" class="wrap">
         <div class="sec-head">
           <h2>Things I've built</h2>
-          <div class="filters" role="group" aria-label="Filter projects">
-            <button data-f="all" aria-pressed="true">All</button
-            ><button data-f="php" aria-pressed="false">PHP</button
-            ><button data-f="python" aria-pressed="false">Python</button
-            ><button data-f="js" aria-pressed="false">JavaScript</button>
+          <div class="work-controls">
+            <label class="search-wrap" for="project-search">
+              <span class="sr">Search projects</span>
+              <input
+                id="project-search"
+                type="search"
+                placeholder="Search projects or stack…"
+                autocomplete="off"
+              />
+            </label>
+            <div class="filters" role="group" aria-label="Filter projects">
+              <button data-f="all" aria-pressed="true">All</button
+              ><button data-f="php" aria-pressed="false">PHP</button
+              ><button data-f="python" aria-pressed="false">Python</button
+              ><button data-f="js" aria-pressed="false">JavaScript</button>
+            </div>
           </div>
         </div>
         <p class="sr" id="status" role="status"></p>
+        <p class="empty-msg" id="empty-projects" hidden>
+          No projects match the current filter or search. Try clearing the search or selecting All.
+        </p>
         <div class="posters">
           <article class="poster blue" data-tags="php js" style="--i: 0">
-            <div class="p-head">
-              <h3>TIO Hotels</h3>
-              <p class="kind">Hotel booking and property management</p>
-            </div>
-            <div class="p-body">
-              <p>
-                A multi-step booking engine for a hill-station property with
-                seasonal pricing, live inventory, Razorpay payments and
-                automated guest emails. The admin side adds revenue analytics,
-                refunds, a chatbot and English, Tamil and Hindi.
-              </p>
-              <ul class="chips">
-                <li>PHP</li>
-                <li>MySQL</li>
-                <li>Razorpay</li>
-                <li>PHPMailer</li>
-                <li>JavaScript</li>
-              </ul>
-              <a
-                class="go"
-                href="http://tiokodaikanal.0hi.me/"
-                target="_blank"
-                rel="noopener"
-                >Visit the live site</a
-              >
-            </div>
-          </article>
-          <article class="poster lime" data-tags="php js" style="--i: 1">
             <div class="p-head">
               <h3>Shiv Shakti Maiti Udhyan</h3>
               <p class="kind">Online store and farm stay</p>
@@ -167,125 +206,137 @@
                 <li>PDO</li>
                 <li>Razorpay</li>
                 <li>JavaScript</li>
+                <li>Hostinger</li>
+                <li>Tailwind</li>
+                <li>API Integration</li>
               </ul>
-              <a
-                class="go"
-                href="https://shivshaktimaiti.com/"
-                target="_blank"
-                rel="noopener"
-                >Visit the store</a
-              >
+              <div class="p-actions">
+                <a
+                  class="go"
+                  href="https://shivshaktimaiti.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >Visit the store</a
+                >
+              </div>
             </div>
           </article>
-          <article class="poster coral" data-tags="php" style="--i: 2">
+          <article class="poster lime" data-tags="php js" style="--i: 1">
             <div class="p-head">
-              <h3>CDocsSign</h3>
-              <p class="kind">E-signature SaaS, in development</p>
+              <h3>Heritage Yatra</h3>
+              <p class="kind">Web application</p>
             </div>
             <div class="p-body">
               <p>
-                Agreements and e-signatures for Indian SMBs, legal firms,
-                logistics companies and institutions, priced in rupees. Each
-                processed document gets a tamper-evident, audit-stamped PDF
-                certificate built around the IT Act, 2000.
+                Heritage Yatra is a fully dynamic spiritual tourism website
+                built for a travel agency based in Prayagraj, Uttar Pradesh. It
+                specializes in pilgrimage, heritage, and Kumbh Mela tours across
+                India.
               </p>
               <ul class="chips">
-                <li>PHP 8.5</li>
-                <li>MySQL</li>
-                <li>MariaDB</li>
-                <li>Apache</li>
-                <li>Nginx</li>
-              </ul>
-            </div>
-          </article>
-          <article class="poster violet" data-tags="js" style="--i: 3">
-            <div class="p-head">
-              <h3>Flux</h3>
-              <p class="kind">Open-source CSS library, in development</p>
-            </div>
-            <div class="p-body">
-              <p>
-                99 scroll animations in 25 categories with zero dependencies.
-                Install it from jsDelivr, browse the docs on Vercel, and it
-                respects reduced-motion settings.
-              </p>
-              <ul class="chips">
-                <li>CSS3</li>
-                <li>PostCSS</li>
                 <li>JavaScript</li>
-                <li>npm</li>
-                <li>GitHub Actions</li>
+                <li>PHP</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Tailwind CSS</li>
+                <li>Responsive</li>
               </ul>
-              <a
-                class="go"
-                href="https://fluxanimation.vercel.app/"
-                target="_blank"
-                rel="noopener"
-                >Open the docs</a
-              >
+              <div class="p-actions">
+                <a
+                  class="go"
+                  href="https://heritageyatra.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >Visit site</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="poster coral" data-tags="js php" style="--i: 2">
+            <div class="p-head">
+              <h3>Handivive</h3>
+              <p class="kind">Web application</p>
+            </div>
+            <div class="p-body">
+              <p>
+                Bone Inlay &amp; Mother of Pearl handcrafted luxury furniture
+                &amp; decor showcase. Built for master artisans in India with
+                international inquiry and catalog workflows.
+              </p>
+              <ul class="chips">
+                <li>JavaScript</li>
+                <li>PHP</li>
+                <li>API Integration</li>
+                <li>Hostinger</li>
+                <li>Bootstrap</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>GitHub</li>
+              </ul>
+              <div class="p-actions">
+                <a
+                  class="go"
+                  href="https://handivive.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >Visit site</a
+                >
+              </div>
             </div>
           </article>
         </div>
         <h3 class="more-title">More projects</h3>
         <ul class="more">
+          <li data-tags="php js">
+            <h4>
+              <a
+                href="http://tiokodaikanal.0hi.me/"
+                target="_blank"
+                rel="noopener"
+                >TIO Hotels</a
+              >
+            </h4>
+            <p>
+              Multi-step hotel booking engine for a hill-station property with
+              seasonal pricing, live inventory, Razorpay payments, automated
+              guest emails, revenue analytics, chatbot, and English/Tamil/Hindi
+              support.
+            </p>
+            <span>PHP, MySQL, Razorpay, PHPMailer, JavaScript</span>
+          </li>
           <li data-tags="python">
             <h4>Orchids Branch Search</h4>
             <p>
-              Cut the time support agents needed to find a school branch from
-              minutes to under 10 seconds. The whole support team uses it.
+              Internal support tool that cut the time support agents needed to
+              look up school branch details from minutes to under 10 seconds
+              across 100+ branches.
             </p>
             <span>Python, Flask, Bootstrap</span>
           </li>
-          <li data-tags="python js">
-            <h4>Loan Management System</h4>
-            <p>
-              Interface, application workflows and database for a finance
-              company&#x27;s internal operations. In development.
-            </p>
-            <span>Django, PostgreSQL, JavaScript</span>
-          </li>
-          <li data-tags="php js">
+          <li data-tags="js">
             <h4>
               <a
-                class=""
-                href="https://mynikki.in/"
+                href="https://fluxanimation.vercel.app/"
                 target="_blank"
                 rel="noopener"
-                >Mynikki</a
-              >
-            </h4>
-            <p>A storefront with catalogue, cart, wishlist and returns.</p>
-            <span>PHP, MySQL, JavaScript</span>
-          </li>
-          <li data-tags="php js">
-            <h4>
-              <a
-                href="https://heritageyatra.com/"
-                target="_blank"
-                rel="noopener"
-                >Heritage Yatra</a
+                >Flux</a
               >
             </h4>
             <p>
-              Dynamic pilgrimage and spiritual tourism platform with a custom
-              password-protected JSON flat-file CMS.
+              Open-source CSS library featuring 99 scroll animations across 25
+              categories with zero dependencies, jsDelivr distribution, and
+              prefers-reduced-motion support.
             </p>
-            <span>PHP, Tailwind CSS, JavaScript</span>
+            <span>CSS3, PostCSS, JavaScript, npm, GitHub Actions</span>
           </li>
-          <li data-tags="python js">
-            <h4>
-              <a
-                href="https://www.cognisutra.in/"
-                target="_blank"
-                rel="noopener"
-                >Cognisutra</a
-              >
-            </h4>
+          <li data-tags="php">
+            <h4>CDocsSign</h4>
             <p>
-              Multi-page website for my web development and AI solutions company
-              with services, tools, blog and project showcase.
+              E-signature SaaS in development for Indian SMBs, legal firms, and
+              institutions, generating tamper-evident, audit-stamped PDF
+              certificates aligned with the IT Act, 2000.
             </p>
-            <span>Python, Tailwind CSS, JavaScript, Vercel</span>
+            <span>PHP 8.5, MySQL, MariaDB, Apache, Nginx</span>
           </li>
           <li data-tags="js">
             <h4>
@@ -349,19 +400,32 @@
           </li>
         </ul>
       </section>
+      <section id="github-section" class="wrap gh-wrap" hidden>
+        <div class="sec-head">
+          <div>
+            <h2>Open source on GitHub</h2>
+            <p class="sec-sub" id="gh-subtitle">Live public repositories synced from GitHub.</p>
+          </div>
+          <div class="gh-meta" id="gh-profile-meta"></div>
+        </div>
+        <div class="gh-grid" id="gh-repos"></div>
+      </section>
       <section id="experience" class="wrap">
         <div class="sec-head"><h2>Where I've worked</h2></div>
         <ol class="jobs">
           <li>
-            <time>Mar 2026 to present</time>
+            <time>Mar 2026 to July 2026</time>
             <div>
               <h3>Duty Manager and Tech Lead, PMS build</h3>
               <p class="org">
                 TIO, The Indian Origin Hotels &amp; Resorts, Yercaud
               </p>
               <p>
-                Run front office and reservations for a 68-room property while
-                building its hotel PMS and e-commerce platform.
+                Managed daily hotel operations, front office activities, guest
+                relations, staff coordination, and service quality to ensure
+                smooth operations. Led PMS (Property Management System)
+                development and implementation, coordinating technical
+                requirements and improving hotel operational workflows.
               </p>
             </div>
           </li>
@@ -371,8 +435,10 @@
               <h3>Senior Executive, Customer Support</h3>
               <p class="org">K12 Techno Services, Bengaluru</p>
               <p>
-                Built and deployed the branch search tool on my own, and handled
-                parent queries and escalations across 100+ branches.
+                Handled customer queries, complaints, and escalations through
+                phone, email, and other communication channels. Resolved
+                customer issues efficiently while maintaining high customer
+                satisfaction and service quality.
               </p>
             </div>
           </li>
@@ -382,8 +448,9 @@
               <h3>Software Developer Intern</h3>
               <p class="org">AdarshBridge Finance, Prayagraj</p>
               <p>
-                Built a loan management web app with Django and PostgreSQL,
-                delivering the full assigned scope.
+                Developed a loan management web application using Django and
+                PostgreSQL, implementing database models and application
+                workflows across the full assigned development scope.
               </p>
             </div>
           </li>
@@ -393,8 +460,9 @@
               <h3>Freelance Web Developer</h3>
               <p class="org">Codigo Tecnica Corporation, remote</p>
               <p>
-                Designed and maintained 10+ client websites and turned one
-                content platform into an Android app, lifting engagement by 30%.
+                Designed, developed, and maintained 10+ client websites and
+                converted an existing content platform into an Android app,
+                increasing user engagement by 30%.
               </p>
             </div>
           </li>
@@ -433,7 +501,7 @@
                 <li>Linux</li>
                 <li>Vercel</li>
                 <li>Netlify</li>
-                <li>Render</li>
+                <li>Hostinger</li>
               </ul>
             </div>
             <div class="skill">
@@ -519,32 +587,78 @@
           </p>
         </aside>
       </section>
+      <section id="testimonials-section" class="wrap testimonials" hidden>
+        <div class="sec-head"><h2>Client &amp; team notes</h2></div>
+        <div class="quote-grid" id="testimonials-grid"></div>
+      </section>
       <section id="contact" class="contact">
-        <h2>Let's build something.</h2>
-        <p>Have a project or a developer role in mind? Write to me.</p>
-        <a class="mail" href="mailto:contact.priteshrajput@gmail.com"
-          >contact.priteshrajput<wbr />@gmail.com</a
-        >
-        <div class="actions">
-          <button
-            class="btn solid"
-            id="copy"
-            data-mail="contact.priteshrajput@gmail.com"
-          >
-            Copy email</button
-          ><a
-            class="btn"
-            href="https://linkedin.com/in/rajputpritesh1"
-            target="_blank"
-            rel="noopener"
-            >LinkedIn</a
-          ><a
-            class="btn"
-            href="https://github.com/rajputpritesh1"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
-          >
+        <div class="contact-grid">
+          <div class="contact-main">
+            <h2>Let's build something.</h2>
+            <p class="contact-sub">
+              Have a project or a developer role in mind? Write to me.
+            </p>
+            <a class="mail" href="mailto:contact.priteshrajput@gmail.com"
+              >contact.priteshrajput<wbr />@gmail.com</a
+            >
+            <div class="actions">
+              <button
+                class="btn solid"
+                id="copy"
+                data-mail="contact.priteshrajput@gmail.com"
+              >
+                Copy email</button
+              ><a
+                class="btn"
+                href="https://linkedin.com/in/rajputpritesh1"
+                target="_blank"
+                rel="noopener"
+                >LinkedIn</a
+              ><a
+                class="btn"
+                href="https://github.com/rajputpritesh1"
+                target="_blank"
+                rel="noopener"
+                >GitHub</a
+              >
+            </div>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <h3 id="contact-form-heading">Send a quick brief</h3>
+            <label>
+              Your name
+              <input type="text" name="name" placeholder="Jane Doe" required />
+            </label>
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                placeholder="you@company.com"
+                required
+              />
+            </label>
+            <label>
+              Project or role details
+              <textarea
+                name="message"
+                rows="3"
+                placeholder="Timeline, scope, or role..."
+                required
+              ></textarea>
+            </label>
+            <div class="form-foot">
+              <button type="submit" class="btn solid" id="contact-submit">
+                Send message
+              </button>
+              <span
+                class="form-status"
+                id="contact-status"
+                role="status"
+                aria-live="polite"
+              ></span>
+            </div>
+          </form>
         </div>
       </section>
     </main>
@@ -552,6 +666,42 @@
       <p>© 2026 Pritesh Kumar</p>
       <a href="#top">Back to top</a>
     </footer>
+    <dialog class="case-modal" id="project-modal" aria-labelledby="pm-title">
+      <div class="pm-card">
+        <div class="pm-head">
+          <div>
+            <p class="pm-kind" id="pm-kind"></p>
+            <h2 id="pm-title"></h2>
+          </div>
+          <button
+            type="button"
+            class="pm-close"
+            id="pm-close"
+            aria-label="Close project details"
+          >
+            ×
+          </button>
+        </div>
+        <img class="pm-img" id="pm-img" alt="" hidden />
+        <p class="pm-desc" id="pm-desc"></p>
+        <div class="pm-study" id="pm-study" hidden>
+          <div class="pm-block" id="pm-challenge-wrap">
+            <h3>Challenge</h3>
+            <p id="pm-challenge"></p>
+          </div>
+          <div class="pm-block" id="pm-solution-wrap">
+            <h3>Solution</h3>
+            <p id="pm-solution"></p>
+          </div>
+          <div class="pm-block" id="pm-impact-wrap">
+            <h3>Outcome</h3>
+            <p id="pm-impact"></p>
+          </div>
+        </div>
+        <ul class="chips" id="pm-chips"></ul>
+        <div class="pm-actions" id="pm-actions"></div>
+      </div>
+    </dialog>
     <script src="assets/script.js"></script>
   </body>
 </html>
